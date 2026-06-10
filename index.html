@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каркасные здания под ключ — быстро и надёжно</title>
+    <meta name="description" content="Склады, ангары, торговые и технические здания из металлоконструкций. Оставьте заявку — рассчитаем стоимость за 24 часа.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --blue: #1e40af;
+            --blue-dark: #1e3a8a;
+            --blue-light: #dbeafe;
+            --steel: #374151;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1f2937;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(145deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            padding: 60px 0 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -100px;
+            width: 360px; height: 360px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px; left: -70px;
+            width: 250px; height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 24px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            position: relative;
+        }
+        .hero h1 span { color: #93c5fd; }
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.88;
+            max-width: 480px;
+            margin: 0 auto 36px;
+            position: relative;
+        }
+        .hero-chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+            position: relative;
+        }
+        .hero-chip {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+        }
+        .btn-quiz {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            position: relative;
+        }
+        .btn-quiz:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.25); }
+
+        /* Why us */
+        .why { padding: 56px 0; background: white; }
+        .section-title {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 36px;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .why-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px 18px;
+            text-align: center;
+            border-top: 3px solid #1e40af;
+        }
+        .why-icon { font-size: 2rem; margin-bottom: 12px; }
+        .why-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+        .why-card p { font-size: 0.82rem; color: #6b7280; }
+
+        /* Types */
+        .types { padding: 56px 0; background: #f8fafc; }
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-top: 36px;
+        }
+        .type-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 14px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .type-icon { font-size: 2.2rem; margin-bottom: 10px; }
+        .type-card h3 { font-size: 0.9rem; font-weight: 700; color: #1e3a8a; }
+
+        /* Quiz section */
+        .quiz-section { padding: 56px 0; background: white; }
+        .quiz-wrap {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 32px rgba(30,64,175,0.1);
+            border: 1px solid #e0e7ff;
+            overflow: hidden;
+        }
+        .quiz-header {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            color: white;
+            padding: 28px 32px 24px;
+        }
+        .quiz-header h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+        .quiz-header p { font-size: 0.9rem; opacity: 0.85; }
+        .progress-bar-wrap {
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            height: 6px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #93c5fd;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+            width: 25%;
+        }
+        .step-counter { font-size: 0.78rem; opacity: 0.7; margin-top: 8px; }
+        .quiz-body { padding: 28px 32px 32px; }
+        .quiz-step { display: none; }
+        .quiz-step.active { display: block; }
+        .quiz-step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: #1f2937; }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        .option-btn:hover { border-color: #1e40af; background: #dbeafe; color: #1e3a8a; }
+        .option-btn.selected { border-color: #1e40af; background: #1e40af; color: white; }
+        .option-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 6px; }
+        .form-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background: white;
+        }
+        .form-group input:focus { border-color: #1e40af; }
+        .quiz-nav { display: flex; gap: 10px; margin-top: 8px; }
+        .btn-next {
+            flex: 1;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-next:hover { background: #1e3a8a; transform: translateY(-2px); }
+        .btn-next:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+        .btn-back {
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #e5e7eb; }
+
+        /* Success */
+        .quiz-success { display: none; text-align: center; padding: 28px 32px 36px; }
+        .quiz-success.active { display: block; }
+        .success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+        .quiz-success h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: #1e3a8a; }
+        .quiz-success p { color: #6b7280; font-size: 0.95rem; }
+
+        /* CTA */
+        .cta { padding: 56px 0; background: linear-gradient(145deg, #1e40af, #1e3a8a); color: white; text-align: center; }
+        .cta h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+        .cta p { opacity: 0.85; margin-bottom: 28px; font-size: 1rem; }
+        .btn-cta {
+            display: inline-block;
+            background: white;
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+            transition: transform 0.2s;
+        }
+        .btn-cta:hover { transform: translateY(-2px); }
+
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .options-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .quiz-body { padding: 20px 18px 24px; }
+            .quiz-header { padding: 22px 18px 18px; }
+            .section-title { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">Металлоконструкции · Под ключ</div>
+        <h1>Каркасные здания<br><span>от проекта до сдачи</span></h1>
+        <p>Склады, ангары, торговые и технические здания. Строим быстро — металлокаркас монтируется в 2–4 раза быстрее кирпича.</p>
+        <button class="btn-quiz" onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'})">Рассчитать стоимость →</button>
+        <div class="hero-chips">
+            <span class="hero-chip">🏗️ Склады и ангары</span>
+            <span class="hero-chip">🏪 Торговые здания</span>
+            <span class="hero-chip">⚙️ Технические объекты</span>
+            <span class="hero-chip">📐 Проект в подарок</span>
+        </div>
+    </div>
+</section>
+
+<section class="why">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <p class="section-sub">Строим с 2010 года — более 200 объектов сданы в срок</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">⚡</div>
+                <h3>Монтаж за 2–6 недель</h3>
+                <p>Готовые металлоконструкции собираются значительно быстрее традиционного строительства</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">💰</div>
+                <h3>Фиксированная цена</h3>
+                <p>Никаких скрытых доплат — стоимость прописывается в договоре до начала работ</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">📋</div>
+                <h3>Проект и смета бесплатно</h3>
+                <p>Разработаем проект и рассчитаем смету без предоплаты и обязательств</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🛡️</div>
+                <h3>Гарантия 10 лет</h3>
+                <p>На конструкции и кровлю — оформляем официально в договоре</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="types">
+    <div class="container">
+        <h2 class="section-title">Что строим</h2>
+        <p class="section-sub">Любые каркасные объекты от 50 м²</p>
+        <div class="types-grid">
+            <div class="type-card">
+                <div class="type-icon">📦</div>
+                <h3>Склады</h3>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🏭</div>
+                <h3>Ангары</h3>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🏪</div>
+                <h3>Торговые</h3>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">⚙️</div>
+                <h3>Производство</h3>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🚗</div>
+                <h3>Автосервисы</h3>
+            </div>
+            <div class="type-card">
+                <div class="type-icon">🌾</div>
+                <h3>Фермы и АПК</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quiz-section" id="quiz-section">
+    <div class="container">
+        <h2 class="section-title">Рассчитайте стоимость</h2>
+        <p class="section-sub">Ответьте на 3 вопроса — получите расчёт за 24 часа</p>
+        <div class="quiz-wrap">
+            <div class="quiz-header">
+                <h2>Калькулятор стоимости</h2>
+                <p>Это займёт не более 1 минуты</p>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="step-counter" id="step-counter">Шаг 1 из 4</div>
+            </div>
+
+            <div class="quiz-body" id="quiz-body">
+
+                <!-- Шаг 1 -->
+                <div class="quiz-step active" id="step-1">
+                    <h3>Какое здание вам нужно?</h3>
+                    <div class="options-grid">
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Склад')">
+                            <span class="option-icon">📦</span>Склад
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Ангар')">
+                            <span class="option-icon">🏭</span>Ангар
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Торговое здание')">
+                            <span class="option-icon">🏪</span>Торговое
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Производство')">
+                            <span class="option-icon">⚙️</span>Производство
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Автосервис')">
+                            <span class="option-icon">🚗</span>Автосервис
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'type', 'Другое')">
+                            <span class="option-icon">🏗️</span>Другое
+                        </div>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="btn-next" id="next-1" onclick="nextStep(1)" disabled>Далее →</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="quiz-step" id="step-2">
+                    <h3>Какая площадь вам нужна?</h3>
+                    <div class="options-grid">
+                        <div class="option-btn" onclick="selectOption(this, 'area', 'до 200 м²')">
+                            <span class="option-icon">🔹</span>до 200 м²
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'area', '200–500 м²')">
+                            <span class="option-icon">🔷</span>200–500 м²
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'area', '500–1000 м²')">
+                            <span class="option-icon">⬛</span>500–1000 м²
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'area', 'более 1000 м²')">
+                            <span class="option-icon">🏢</span>более 1000 м²
+                        </div>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="btn-back" onclick="prevStep(2)">← Назад</button>
+                        <button class="btn-next" id="next-2" onclick="nextStep(2)" disabled>Далее →</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="quiz-step" id="step-3">
+                    <h3>Когда планируете начать?</h3>
+                    <div class="options-grid">
+                        <div class="option-btn" onclick="selectOption(this, 'timing', 'Как можно скорее')">
+                            <span class="option-icon">🔥</span>Как можно скорее
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'timing', 'В ближайший месяц')">
+                            <span class="option-icon">📅</span>В ближайший месяц
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'timing', 'В этом году')">
+                            <span class="option-icon">🗓️</span>В этом году
+                        </div>
+                        <div class="option-btn" onclick="selectOption(this, 'timing', 'Пока присматриваюсь')">
+                            <span class="option-icon">🔍</span>Присматриваюсь
+                        </div>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="btn-back" onclick="prevStep(3)">← Назад</button>
+                        <button class="btn-next" id="next-3" onclick="nextStep(3)" disabled>Далее →</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 4 -->
+                <div class="quiz-step" id="step-4">
+                    <h3>Куда отправить расчёт?</h3>
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" id="field-name" placeholder="Иван Иванов" oninput="checkForm()">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="field-phone" placeholder="+7 (___) ___-__-__" oninput="checkForm()">
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="btn-back" onclick="prevStep(4)">← Назад</button>
+                        <button class="btn-next" id="next-4" onclick="submitQuiz()" disabled>Получить расчёт</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="quiz-success" id="quiz-success">
+                <div class="success-icon">✅</div>
+                <h3>Заявка принята!</h3>
+                <p>Наш менеджер свяжется с вами в течение 24 часов и предоставит точный расчёт стоимости.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Остались вопросы?</h2>
+        <p>Позвоните нам — проконсультируем бесплатно и без обязательств</p>
+        <a href="tel:+70000000000" class="btn-cta">📞 Позвонить</a>
+    </div>
+</section>
+
+<footer>
+    Каркасные здания под ключ · Демо-сайт
+</footer>
+
+<script>
+    const answers = {};
+    const steps = 4;
+
+    function updateProgress(step) {
+        document.getElementById('progress-bar').style.width = (step / steps * 100) + '%';
+        document.getElementById('step-counter').textContent = `Шаг ${step} из ${steps}`;
+    }
+
+    function selectOption(el, field, value) {
+        const parent = el.closest('.quiz-step');
+        parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        el.classList.add('selected');
+        answers[field] = value;
+        const stepNum = parseInt(parent.id.split('-')[1]);
+        document.getElementById('next-' + stepNum).disabled = false;
+    }
+
+    function nextStep(current) {
+        document.getElementById('step-' + current).classList.remove('active');
+        const next = current + 1;
+        document.getElementById('step-' + next).classList.add('active');
+        updateProgress(next);
+    }
+
+    function prevStep(current) {
+        document.getElementById('step-' + current).classList.remove('active');
+        const prev = current - 1;
+        document.getElementById('step-' + prev).classList.add('active');
+        updateProgress(prev);
+    }
+
+    function checkForm() {
+        const name = document.getElementById('field-name').value.trim();
+        const phone = document.getElementById('field-phone').value.trim();
+        document.getElementById('next-4').disabled = !(name.length > 1 && phone.length > 6);
+    }
+
+    function submitQuiz() {
+        answers.name = document.getElementById('field-name').value.trim();
+        answers.phone = document.getElementById('field-phone').value.trim();
+        document.getElementById('quiz-body').style.display = 'none';
+        document.getElementById('quiz-success').classList.add('active');
+        document.getElementById('step-counter').textContent = 'Готово!';
+        document.getElementById('progress-bar').style.width = '100%';
+    }
+
+    updateProgress(1);
+</script>
+</body>
+</html>
